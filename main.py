@@ -15,6 +15,7 @@ def build():
 
 def run():
     text = build()
+    assert text == "fix: 16:58 deploy double-charged 412 checkouts; refunded, reverted, weekend saved"
     makedirs("/output", exist_ok=True)
     try:
         with open("/output/entry.txt", "w", encoding="utf-8") as handle:
