@@ -1,18 +1,28 @@
 from os import chmod, makedirs
 
 
-ENTRY = "fix: Friday 5pm deploy charged 412 customers twice; refunded everyone, rolled back"
+PARTS = [
+    "fix: 16:58 deploy double-charged 412 checkouts; ",
+    "refunded, reverted, weekend saved",
+]
+
+TEXT = "".join(PARTS)
+
+
+def build():
+    return TEXT
 
 
 def run():
+    text = build()
     makedirs("/output", exist_ok=True)
     try:
         with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-            handle.write(ENTRY)
+            handle.write(text)
         chmod("/output/entry.txt", 0o644)
     except OSError:
         pass
-    print(ENTRY)
+    print(text)
 
 
 if __name__ == "__main__":
